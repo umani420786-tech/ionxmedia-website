@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Plans — IonX Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+:root{
+  --ion:#00F5C4;--ion2:#0BE5FF;
+  --dark:#060912;--dark2:#0a0f1e;--dark3:#0e1628;
+  --surf:rgba(255,255,255,0.035);--bord:rgba(255,255,255,0.07);
+  --text:#E6EAF4;--muted:#68738F;--font:'Outfit',sans-serif;
+}
+body{background:var(--dark);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6;overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9998;}
+.cursor{position:fixed;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(0,245,196,0.055) 0%,transparent 70%);pointer-events:none;transform:translate(-50%,-50%);z-index:9997;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:72px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;transition:background .4s,border-color .4s,box-shadow .4s;border-bottom:1px solid transparent;overflow:visible;}
+nav.scrolled{background:rgba(6,9,18,0.92);backdrop-filter:blur(24px);border-color:var(--bord);box-shadow:0 8px 40px rgba(0,0,0,0.6);}
+.nav-logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0;}
+.nav-logo img{height:210px;width:auto;display:block;margin-top:30px;}
+@media(max-width:700px){.nav-logo img{height:80px;margin-top:10px;}.foot-logo img{height:80px;}}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:.2px;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--ion);}
+.nav-right{display:flex;align-items:center;gap:14px;}
+.nav-cta{background:var(--ion);color:#060912;font-family:var(--font);font-weight:700;font-size:13px;padding:10px 22px;border-radius:100px;text-decoration:none;letter-spacing:.3px;white-space:nowrap;}
+.nav-cta:hover{box-shadow:0 8px 28px rgba(0,245,196,.35);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.ham span{width:22px;height:1.5px;background:var(--text);border-radius:2px;display:block;}
+
+/* MOBILE MENU */
+.mob-menu{display:none;position:fixed;inset:0;background:rgba(6,9,18,.97);z-index:600;flex-direction:column;align-items:center;justify-content:center;gap:28px;}
+.mob-menu.open{display:flex;}
+.mob-menu a{font-size:26px;font-weight:700;color:var(--text);text-decoration:none;transition:color .2s;}
+.mob-menu a:hover{color:var(--ion);}
+.mob-close{position:absolute;top:22px;right:6%;font-size:22px;background:none;border:none;color:var(--muted);cursor:pointer;}
+
+/* FLOAT BUTTON */
+@keyframes floatBtn{
+  0%,100%{transform:translateY(0px);box-shadow:0 6px 24px rgba(0,245,196,.2);}
+  50%{transform:translateY(-8px);box-shadow:0 18px 44px rgba(0,245,196,.4);}
+}
+.btn-float{animation:floatBtn 3s ease-in-out infinite;}
+.btn-float:hover{animation-play-state:paused;}
+
+/* BUTTONS */
+.btn-pri{background:var(--ion);color:#060912;font-family:var(--font);font-weight:700;font-size:15px;padding:15px 34px;border-radius:100px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;}
+.btn-pri:hover{box-shadow:0 14px 40px rgba(0,245,196,.38);}
+.btn-ghost{border:1px solid var(--bord);color:var(--text);font-family:var(--font);font-weight:600;font-size:15px;padding:15px 34px;border-radius:100px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;background:var(--surf);transition:border-color .2s,background .2s;}
+.btn-ghost:hover{border-color:rgba(0,245,196,.35);background:rgba(0,245,196,.04);}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease;}
+.rev.on{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}
+
+/* LABELS */
+.sec-label{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--ion);margin-bottom:14px;}
+.sec-label::before{content:'';width:18px;height:1px;background:var(--ion);}
+.sec-label.center{justify-content:center;}
+.sec-label.center::before{display:none;}
+
+/* PAGE HERO */
+.page-hero{padding:160px 6% 80px;text-align:center;position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,245,196,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,196,.03) 1px,transparent 1px);background-size:70px 70px;animation:gridDrift 25s linear infinite;}
+@keyframes gridDrift{to{transform:translateY(70px);}}
+.page-hero::after{content:'';position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(ellipse,rgba(0,245,196,.09) 0%,transparent 70%);pointer-events:none;}
+.page-hero-inner{position:relative;z-index:2;max-width:700px;margin:0 auto;}
+h1{font-size:clamp(40px,6vw,72px);font-weight:800;line-height:1.05;letter-spacing:-1.8px;margin-bottom:20px;}
+h1 em{font-style:normal;background:linear-gradient(130deg,var(--ion),var(--ion2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.page-hero p{font-size:17px;font-weight:300;color:var(--muted);max-width:500px;margin:0 auto;line-height:1.75;}
+
+/* PLANS SECTION */
+.plans-section{padding:60px 6% 100px;}
+
+/* CARDS WRAPPER — center card elevated, sides slide from behind */
+.plans-wrapper{
+  display:grid;
+  grid-template-columns:1fr 1.08fr 1fr;
+  gap:0;
+  align-items:start;
+  max-width:1100px;
+  margin:0 auto;
+  position:relative;
+}
+
+/* LEFT CARD */
+.plan-card{
+  background:var(--dark2);
+  border:1px solid var(--bord);
+  border-radius:20px;
+  padding:44px 36px;
+  position:relative;
+  transition:border-color .3s;
+}
+.plan-card:hover{border-color:rgba(0,245,196,.2);}
+
+/* CENTER CARD — elevated, gradient bg, z-index on top */
+.plan-card.featured{
+  background: linear-gradient(160deg,#0d1f3c 0%,#0a1628 40%,#0e1f1a 100%);
+  border:2px solid rgba(0,245,196,.35);
+  border-radius:24px;
+  padding:52px 40px;
+  z-index:10;
+  position:relative;
+  box-shadow:0 32px 80px rgba(0,245,196,.12),0 0 0 1px rgba(0,245,196,.1);
+  margin-top:-20px;
+}
+
+/* slide-from-behind animation for side cards */
+.plan-card.slide-left{
+  opacity:0;
+  transform:translateX(80px) scale(0.95);
+  transition:opacity .7s ease, transform .7s ease;
+  margin-right:-2px;
+}
+.plan-card.slide-right{
+  opacity:0;
+  transform:translateX(-80px) scale(0.95);
+  transition:opacity .7s ease, transform .7s ease;
+  margin-left:-2px;
+}
+.plan-card.slide-left.visible,
+.plan-card.slide-right.visible{
+  opacity:1;
+  transform:translateX(0) scale(1);
+}
+.plan-card.featured.visible-center{
+  animation:centerPop .6s cubic-bezier(.22,.68,0,1.2) both;
+}
+@keyframes centerPop{
+  from{opacity:0;transform:translateY(30px) scale(0.97);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+/* POPULAR BADGE */
+.popular-badge{
+  position:absolute;top:-16px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--ion),var(--ion2));
+  color:#060912;font-family:var(--font);font-weight:700;
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  padding:6px 20px;border-radius:100px;white-space:nowrap;
+}
+
+/* PLAN TITLE */
+.plan-name{
+  font-size:clamp(24px,3vw,32px);font-weight:800;
+  letter-spacing:-.5px;text-align:center;
+  margin-bottom:8px;line-height:1.2;
+}
+.plan-card.featured .plan-name{
+  background:linear-gradient(130deg,var(--ion),var(--ion2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.plan-desc{font-size:14px;color:var(--muted);text-align:center;line-height:1.65;margin-bottom:24px;font-weight:300;}
+
+/* PRICE */
+.plan-price-wrap{text-align:center;margin-bottom:8px;}
+.plan-price{
+  font-size:42px;font-weight:800;letter-spacing:-1px;
+  background:linear-gradient(130deg,var(--ion),var(--ion2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.plan-price-period{font-size:13px;color:var(--muted);margin-top:2px;}
+.plan-setup{
+  display:inline-block;
+  background:rgba(0,245,196,.07);border:1px solid rgba(0,245,196,.15);
+  border-radius:100px;padding:4px 14px;
+  font-size:11px;font-weight:600;color:var(--ion);letter-spacing:.8px;
+  margin-bottom:24px;
+}
+
+/* DIVIDER */
+.plan-divider{height:1px;background:var(--bord);margin:20px 0;}
+.plan-card.featured .plan-divider{background:rgba(0,245,196,.15);}
+
+/* FEATURES */
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:0;}
+.plan-features li{
+  font-size:14px;color:var(--text);
+  padding:11px 0;
+  border-bottom:1px solid var(--bord);
+  text-align:center;
+  font-weight:400;
+}
+.plan-card.featured .plan-features li{border-color:rgba(0,245,196,.1);color:var(--text);}
+.plan-features li:last-child{border-bottom:none;}
+
+/* PRICE BUTTON */
+.plan-btn{
+  display:block;width:100%;margin-top:28px;
+  padding:14px;border-radius:100px;
+  font-family:var(--font);font-weight:700;font-size:15px;
+  text-align:center;text-decoration:none;
+  border:1px solid var(--bord);color:var(--text);
+  background:var(--surf);
+  transition:border-color .2s,background .2s,box-shadow .2s;
+}
+.plan-btn:hover{border-color:rgba(0,245,196,.35);background:rgba(0,245,196,.04);}
+.plan-btn.featured-btn{
+  background:linear-gradient(130deg,var(--ion),var(--ion2));
+  color:#060912;border:none;
+}
+.plan-btn.featured-btn:hover{box-shadow:0 12px 36px rgba(0,245,196,.4);}
+
+/* NOTE BELOW CARDS */
+.plans-note{
+  text-align:center;margin-top:48px;
+  font-size:14px;color:var(--muted);line-height:1.7;
+}
+.plans-note a{color:var(--ion);text-decoration:none;}
+.plans-note a:hover{text-decoration:underline;}
+
+/* FAQ / NOTE STRIP */
+.note-strip{
+  background:var(--dark2);border-top:1px solid var(--bord);border-bottom:1px solid var(--bord);
+  padding:32px 6%;margin-top:60px;
+  display:flex;justify-content:center;gap:48px;flex-wrap:wrap;
+}
+.note-item{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);}
+.note-item::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ion);flex-shrink:0;}
+
+/* CTA */
+.cta-section{text-align:center;padding:100px 6%;position:relative;overflow:hidden;}
+.cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:350px;background:radial-gradient(ellipse,rgba(0,245,196,.09),transparent 70%);pointer-events:none;}
+.cta-section h2{font-size:clamp(32px,4.5vw,52px);font-weight:800;line-height:1.08;letter-spacing:-1.2px;margin-bottom:18px;}
+.cta-section h2 em{font-style:normal;background:linear-gradient(130deg,var(--ion),var(--ion2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.cta-section p{font-size:16px;color:var(--muted);max-width:460px;margin:0 auto 40px;line-height:1.75;font-weight:300;}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+/* FOOTER */
+footer{background:var(--dark2);border-top:1px solid var(--bord);padding:56px 6% 32px;}
+.foot-top{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:44px;margin-bottom:44px;}
+.foot-brand p{font-size:14px;color:var(--muted);line-height:1.7;margin-top:14px;max-width:240px;}
+.foot-logo img{height:210px;width:auto;display:block;max-width:200px;}
+.foot-col h4{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:18px;}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.foot-col a{font-size:14px;color:var(--text);text-decoration:none;opacity:.65;transition:opacity .2s,color .2s;}
+.foot-col a:hover{opacity:1;color:var(--ion);}
+.foot-bottom{border-top:1px solid var(--bord);padding-top:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.foot-bottom p{font-size:13px;color:var(--muted);}
+.socials{display:flex;gap:10px;}
+.soc{width:34px;height:34px;border:1px solid var(--bord);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);text-decoration:none;transition:border-color .2s,color .2s,background .2s;}
+.soc:hover{border-color:rgba(0,245,196,.35);color:var(--ion);background:rgba(0,245,196,.05);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .plans-wrapper{grid-template-columns:1fr;gap:20px;max-width:480px;}
+  .plan-card.featured{margin-top:0;padding:44px 36px;}
+  .plan-card.slide-left,.plan-card.slide-right{transform:translateY(30px);margin:0;}
+  .plan-card.slide-left.visible,.plan-card.slide-right.visible{transform:translateY(0);}
+  .note-strip{gap:24px;}
+}
+@media(max-width:700px){
+  .nav-links,.nav-cta{display:none;}
+  .ham{display:flex;}
+  .foot-top{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:460px){
+  .foot-top{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+
+<div class="mob-menu" id="mob">
+  <button class="mob-close" onclick="document.getElementById('mob').classList.remove('open')">X</button>
+  <a href="index.html" onclick="document.getElementById('mob').classList.remove('open')">Home</a>
+  <a href="services.html" onclick="document.getElementById('mob').classList.remove('open')">Services</a>
+  <a href="plans.html" onclick="document.getElementById('mob').classList.remove('open')">Our Plans</a>
+  <a href="about.html" onclick="document.getElementById('mob').classList.remove('open')">About</a>
+  <a href="contact.html" onclick="document.getElementById('mob').classList.remove('open')">Contact</a>
+</div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <img src="logo.svg" alt="IonX Media">
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="plans.html" class="active">Our Plans</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="contact.html" class="nav-cta btn-float">Get Started</a>
+    <button class="ham" onclick="document.getElementById('mob').classList.add('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="sec-label center rev">Transparent Pricing</p>
+    <h1 class="rev" style="transition-delay:0.6s;">Simple plans.<br><em>Powerful results.</em></h1>
+    <p class="rev d2">No hidden fees, no surprise invoices. Pick the plan that fits your business and let us handle the rest.</p>
+  </div>
+</div>
+
+<!-- PLANS -->
+<section class="plans-section">
+  <div class="plans-wrapper" id="plansWrapper">
+
+    <!-- LEFT — GMB / Local SEO -->
+    <div class="plan-card slide-left" id="cardLeft">
+      <div class="plan-name">Local GMB<br>Optimization</div>
+      <p class="plan-desc">Dominate your local market with a fully optimized Google Business Profile, hyper-local SEO, and GEO Fencing targeting.</p>
+      <div class="plan-divider"></div>
+      <div class="plan-price-wrap">
+        <div class="plan-price">$350</div>
+        <div class="plan-price-period">per month</div>
+      </div>
+      <div class="plan-setup">+ $100 one-time setup fee</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Google Business Profile Setup and Management</li>
+        <li>50 Keywords for Local SEO</li>
+        <li>GEO Fencing Optimization</li>
+        <li>Local Citation Building and Cleanup</li>
+        <li>Review Generation Strategy</li>
+        <li>Monthly Performance Reports</li>
+        <li>24/7 Customer Support</li>
+      </ul>
+      <a href="contact.html" class="plan-btn">Get Started</a>
+    </div>
+
+    <!-- CENTER — Website Development (FEATURED) -->
+    <div class="plan-card featured" id="cardCenter">
+      <div class="popular-badge">Most Popular</div>
+      <div class="plan-name">Website<br>Development</div>
+      <p class="plan-desc">A custom, conversion-focused website built from scratch — plus ongoing SEO to keep you ranking and growing every month.</p>
+      <div class="plan-divider"></div>
+      <div class="plan-price-wrap">
+        <div class="plan-price">$1,600</div>
+        <div class="plan-price-period">one-time development fee</div>
+      </div>
+      <div class="plan-setup">+ $300/month for ongoing SEO</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Custom UI/UX Design and Development</li>
+        <li>WordPress CMS Setup and Configuration</li>
+        <li>Mobile-First and SEO-Ready Build</li>
+        <li>300 Keywords for Website SEO</li>
+        <li>High-Authority Backlinks Building (DR/DA Focused)</li>
+        <li>On-Page Optimization Across All Pages</li>
+        <li>Monthly Local Citations</li>
+        <li>GEO Fence Optimization</li>
+        <li>Monthly Ranking and Traffic Reports</li>
+        <li>24/7 Customer Support</li>
+      </ul>
+      <a href="contact.html" class="plan-btn featured-btn btn-float">Get Started</a>
+    </div>
+
+    <!-- RIGHT — Social Media Marketing -->
+    <div class="plan-card slide-right" id="cardRight">
+      <div class="plan-name">Social Media<br>Marketing</div>
+      <p class="plan-desc">Full-service social media management with consistent content, paid advertising, and growth-focused strategy across all platforms.</p>
+      <div class="plan-divider"></div>
+      <div class="plan-price-wrap">
+        <div class="plan-price">$650</div>
+        <div class="plan-price-period">per month</div>
+      </div>
+      <div class="plan-setup">No lock-in contract</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>3 Posts Per Week (All Platforms)</li>
+        <li>2 Videos / Reels Per Week</li>
+        <li>Content Calendar and Creative Direction</li>
+        <li>Paid Advertising Management</li>
+        <li>Post Boosting and Audience Targeting</li>
+        <li>Community Engagement and DM Management</li>
+        <li>Monthly Analytics and Growth Report</li>
+        <li>24/7 Customer Support</li>
+      </ul>
+      <a href="contact.html" class="plan-btn">Get Started</a>
+    </div>
+
+  </div>
+
+  <div class="plans-note rev">
+    Not sure which plan is right for you? <a href="contact.html">Book a free strategy call</a> and we will help you decide.
+  </div>
+</section>
+
+<!-- NOTE STRIP -->
+<div class="note-strip">
+  <div class="note-item">No lock-in contracts</div>
+  <div class="note-item">Free 30-min strategy call</div>
+  <div class="note-item">Dedicated account manager</div>
+  <div class="note-item">Weekly performance reports</div>
+  <div class="note-item">Custom plans available</div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <p class="sec-label center rev">Still Have Questions?</p>
+  <h2 class="rev d1">Let's find the right<br><em>plan for you.</em></h2>
+  <p class="rev d2">Every business is different. If none of these plans fit exactly, reach out and we will build a custom package around your specific goals and budget.</p>
+  <div class="cta-row rev d3">
+    <a href="contact.html" class="btn-pri btn-float">Book Free Strategy Call</a>
+    <a href="services.html" class="btn-ghost">View All Services</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand">
+      <div class="foot-logo"><img src="logo.svg" alt="IonX Media"></div>
+      <p>Performance-driven digital marketing for brands ready to scale. US-based LLC delivering global results.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Performance Ads</a></li>
+        <li><a href="services.html">SEO and Search</a></li>
+        <li><a href="services.html">Content Marketing</a></li>
+        <li><a href="services.html">Social Media</a></li>
+        <li><a href="services.html">Website Design</a></li>
+        <li><a href="services.html">GEO Fencing</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="plans.html">Our Plans</a></li>
+        <li><a href="index.html#process">Our Process</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:info@ionxmedia.com">info@ionxmedia.com</a></li>
+        <li><a href="https://ionxmedia.com">ionxmedia.com</a></li>
+        <li><a href="contact.html">Book a Call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>2025 IonX Media LLC. All rights reserved. Registered in South Carolina, USA.</p>
+    <div class="socials">
+  <a href="#" class="soc" title="LinkedIn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="9" width="4" height="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <a href="#" class="soc" title="WhatsApp">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <a href="#" class="soc" title="Instagram">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <a href="#" class="soc" title="X / Twitter">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l16 16M4 20L20 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </a>
+</div>
+  </div>
+</footer>
+
+<script>
+var cur = document.getElementById('cur');
+document.addEventListener('mousemove', function(e) {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+});
+
+var nav = document.getElementById('nav');
+window.addEventListener('scroll', function() {
+  if (window.scrollY > 50) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+});
+
+/* rev elements */
+var revEls = document.querySelectorAll('.rev');
+var revObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) { e.target.classList.add('on'); revObs.unobserve(e.target); }
+  });
+}, { threshold: 0.08 });
+revEls.forEach(function(el) { revObs.observe(el); });
+
+/* cards animation — center first then sides slide out */
+var triggered = false;
+var plansObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting && !triggered) {
+      triggered = true;
+      var center = document.getElementById('cardCenter');
+      var left = document.getElementById('cardLeft');
+      var right = document.getElementById('cardRight');
+      center.classList.add('visible-center');
+      setTimeout(function() {
+        left.classList.add('visible');
+        right.classList.add('visible');
+      }, 300);
+      plansObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+plansObs.observe(document.getElementById('plansWrapper'));
+</script>
+</body>
+</html>
